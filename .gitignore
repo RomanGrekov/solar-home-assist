@@ -1,0 +1,38 @@
+# --- OS ---
+.DS_Store
+__MACOSX/
+Thumbs.db
+
+# --- Editors ---
+.vscode/
+.idea/
+*.swp
+
+# --- KiCad (hardware/) ---
+# Automatic project backups
+*-backups/
+# Lock / autosave / cache files
+*.lck
+~*
+_autosave-*
+*-save.kicad_pcb
+*-save.kicad_sch
+fp-info-cache
+# Per-user local project settings (window layout, visibility)
+*.kicad_prl
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+# Generated archives (Gerbers are tracked individually)
+hardware/pcbway/*.zip
+
+# --- ESPHome (software/) ---
+.esphome/
+**/.pioenvs/
+**/.piolibdeps/
+**/.pio/
+secrets.yaml
+__pycache__/
+*.pyc
+.venv/

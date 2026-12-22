@@ -1,0 +1,44 @@
+# solar1: Anenji inverter → Home Assistant via ESPHome
+
+A small DIY board that connects an **Anenji solar inverter** to **Home Assistant**
+over Wi-Fi using **ESPHome**. Without it, the inverter is monitored only through its
+display or the vendor's app. This board makes its data available locally in
+Home Assistant, with no cloud.
+
+## How it works
+
+```
+Anenji inverter ──RS232 (RJ45)──► MAX3232 ──UART──► ESP-12F (ESPHome) ──Wi-Fi──► Home Assistant
+```
+
+- The inverter's RJ45 port carries an RS232 serial interface.
+- A **MAX3232** converts the RS232 levels to the 3.3 V UART levels the ESP uses.
+- An **ESP-12F (ESP8266)** running ESPHome polls the inverter over serial. It reads
+  values such as PV input, battery voltage and charge, grid and load power, and
+  operating mode. It sends them to Home Assistant through the native API.
+- An **LM1117-3.3** regulator powers the board.
+
+## Repository layout
+
+| Folder      | Contents |
+|-------------|----------|
+| `hardware/` | KiCad project (schematic and PCB) and the Gerber and drill files sent to PCBWay (`hardware/pcbway/`) |
+| `software/` | ESPHome configuration for the board |
+
+## Board features
+
+- ESP-12F module with **Reset** and **Boot mode** buttons for flashing
+- UART header for programming over a USB-serial adapter
+- RJ45 connector for the inverter's RS232 port
+- Status LEDs
+- Extra header that exposes spare GPIOs
+
+## Getting started
+
+1. Order the PCB using the Gerbers in `hardware/pcbway/` and assemble it.
+2. Flash the ESPHome firmware from `software/` through the UART header. Hold
+   **Boot mode** and press **Reset** to enter the bootloader.
+3. Connect the board to the inverter's RJ45 port.
+4. Adopt the device in Home Assistant. It appears under the ESPHome integration.
+
+> Keep Wi-Fi credentials and API keys in `software/secrets.yaml`. Git ignores this file.
