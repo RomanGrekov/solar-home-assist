@@ -36,6 +36,20 @@ Anenji inverter ──RS232 (RJ45)──► MAX3232 ──UART──► WEMOS D1
 - Status LEDs
 - Expansion header J3: A0, GPIO16, GPIO14, GPIO0, GPIO2, GPIO15, GPIO4, GPIO5
 
+## Pictures
+
+Images rendered from the KiCad files in `hardware/images/`.
+
+| 3D view | Top | Bottom |
+|---------|-----|--------|
+| ![3D view](hardware/images/pcb-3d-iso.png) | ![Top](hardware/images/pcb-3d-top.png) | ![Bottom](hardware/images/pcb-3d-bottom.png) |
+
+PCB layout (copper and silkscreen): [top](hardware/images/pcb-layout-top.png), [bottom](hardware/images/pcb-layout-bottom.png)
+
+### Schematic
+
+![Schematic](hardware/images/schematic.png)
+
 ## Getting started
 
 1. Flash the ESPHome firmware from `software/` over the D1 mini's USB port. No buttons are needed:
