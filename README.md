@@ -8,15 +8,19 @@ Home Assistant, with no cloud.
 ## How it works
 
 ```
-Anenji inverter ──RS232 (RJ45)──► MAX3232 ──UART──► ESP-12F (ESPHome) ──Wi-Fi──► Home Assistant
+Anenji inverter ──RS232 (RJ45)──► MAX3232 ──UART──► WEMOS D1 mini (ESPHome) ──Wi-Fi──► Home Assistant
 ```
 
 - The inverter's RJ45 port carries an RS232 serial interface.
 - A **MAX3232** converts the RS232 levels to the 3.3 V UART levels the ESP uses.
-- An **ESP-12F (ESP8266)** running ESPHome polls the inverter over serial. It reads
+- A plug-in **WEMOS D1 mini** (ESP8266 / ESP-12F with CH340 USB-UART) running ESPHome polls the inverter
+  over serial on GPIO12/GPIO13 (D6/D7), so the module's USB serial on GPIO1/3 stays free for flashing and logs. It reads
   values such as PV input, battery voltage and charge, grid and load power, and
   operating mode. It sends them to Home Assistant through the native API.
-- A **RECOM R-78E3.3-0.5** switching regulator turns the inverter's 12 V supply (RJ45) into 3.3 V. An SS14 Schottky diode protects the input against reverse polarity, and an SMAJ15A TVS diode absorbs voltage spikes.
+- A **RECOM R-78E5.0-0.5** switching regulator turns the inverter's 12 V supply (RJ45) into 5 V for the D1 mini's
+  5V pin, through an SS14 diode so USB and inverter power can be connected at the same time. The D1 mini's own
+  regulator supplies 3.3 V to the MAX3232. An SS14 Schottky diode protects the input against reverse polarity,
+  and an SMAJ15A TVS diode absorbs voltage spikes.
 
 ## Repository layout
 
@@ -25,20 +29,18 @@ Anenji inverter ──RS232 (RJ45)──► MAX3232 ──UART──► ESP-12F 
 | `hardware/` | KiCad project (schematic and PCB) and the Gerber and drill files sent to PCBWay (`hardware/pcbway/`) |
 | `software/` | ESPHome configuration for the board |
 
-## Board features
+## Board features (wemos-d1 branch)
 
-- ESP-12F module with **Reset** and **Boot mode** buttons for flashing
-- UART header for programming over a USB-serial adapter
+- Two 1x8 sockets for a WEMOS D1 mini; reset button, boot circuit and USB-UART are on the module
 - RJ45 connector for the inverter's RS232 port
 - Status LEDs
-- Extra header that exposes spare GPIOs
+- Expansion header J3: A0, GPIO16, GPIO14, GPIO0, GPIO2, GPIO15, GPIO4, GPIO5
 
 ## Getting started
 
-1. Order the PCB using the Gerbers in `hardware/pcbway/` and assemble it.
-2. Flash the ESPHome firmware from `software/` through the UART header. Hold
-   **Boot mode** and press **Reset** to enter the bootloader.
-3. Connect the board to the inverter's RJ45 port.
-4. Adopt the device in Home Assistant. It appears under the ESPHome integration.
+1. Flash the ESPHome firmware from `software/` over the D1 mini's USB port. No buttons are needed:
+   the CH340 auto-reset circuit puts the module into the bootloader.
+2. Plug the D1 mini into the board and connect the board to the inverter's RJ45 port.
+3. Adopt the device in Home Assistant. It appears under the ESPHome integration.
 
 > Keep Wi-Fi credentials and API keys in `software/secrets.yaml`. Git ignores this file.
