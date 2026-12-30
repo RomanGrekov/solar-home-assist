@@ -421,7 +421,18 @@
 				)
 			)
 		)
+		(property ki_fp_filters "WEMOS*D1*mini*")
 		(path "/35c97632-8059-418e-af5d-bf45853755d3")
+		(sheetname "/")
+		(sheetfile "solar1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "15" "16" "9" "10" "8" "2" "3" "14" "13" "12" "11" "4" "5"
+					"6" "7"
+				)
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -743,6 +754,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-~{RST}-Pad1)")
+			(pinfunction "~{RST}_1")
+			(pintype "input+no_connect")
 			(uuid "153d98d4-0264-4146-b66f-5582e47a06a8")
 		)
 		(pad "2" thru_hole oval
@@ -752,6 +765,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/A0")
+			(pinfunction "A0_2")
+			(pintype "input")
 			(uuid "9410f22f-5712-4682-a15c-a438f22492e4")
 		)
 		(pad "3" thru_hole oval
@@ -761,6 +776,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/GPIO16")
+			(pinfunction "D0_3")
+			(pintype "bidirectional")
 			(uuid "a42a738f-3b8d-42e6-8550-72e0a77766b4")
 		)
 		(pad "4" thru_hole oval
@@ -770,6 +787,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/GPIO14")
+			(pinfunction "SCK/D5_4")
+			(pintype "bidirectional")
 			(uuid "e3df6a37-0f48-416c-8951-3cf75b05e9a9")
 		)
 		(pad "5" thru_hole oval
@@ -779,6 +798,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/GPIO12")
+			(pinfunction "MISO/D6_5")
+			(pintype "bidirectional")
 			(uuid "94750abe-6370-4b50-b364-cfc8bc37476c")
 		)
 		(pad "6" thru_hole oval
@@ -788,6 +809,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/GPIO13")
+			(pinfunction "MOSI/D7_6")
+			(pintype "bidirectional")
 			(uuid "8df61507-8dba-4880-9491-318092041491")
 		)
 		(pad "7" thru_hole oval
@@ -797,6 +820,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/GPIO15")
+			(pinfunction "CS/D8_7")
+			(pintype "bidirectional")
 			(uuid "25802379-92a6-4282-abd3-90d0e6cfc500")
 		)
 		(pad "8" thru_hole oval
@@ -806,6 +831,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "3V3")
+			(pinfunction "3V3_8")
+			(pintype "power_out")
 			(uuid "e05e9b12-61fc-4948-a1e5-c2f43487ea43")
 		)
 		(pad "9" thru_hole oval
@@ -815,6 +842,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "+5V")
+			(pinfunction "5V_9")
+			(pintype "power_in")
 			(uuid "0034a5c6-7e2d-494c-9da7-b34156f8fb6e")
 		)
 		(pad "10" thru_hole oval
@@ -824,6 +853,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pinfunction "GND_10")
+			(pintype "power_in")
 			(zone_connect 2)
 			(uuid "52856c65-0bd1-40f2-ba25-2fb9fe075175")
 		)
@@ -834,6 +865,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/GPIO2")
+			(pinfunction "D4_11")
+			(pintype "bidirectional")
 			(uuid "1d12e55d-b8ca-4ee0-9d64-414dbbdfacf0")
 		)
 		(pad "12" thru_hole oval
@@ -843,6 +876,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/GPIO0")
+			(pinfunction "D3_12")
+			(pintype "bidirectional")
 			(uuid "8697eade-ae73-4a0e-b8d5-9c97baf7acfc")
 		)
 		(pad "13" thru_hole oval
@@ -852,6 +887,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/GPIO4")
+			(pinfunction "SDA/D2_13")
+			(pintype "bidirectional")
 			(uuid "1cf2ab4a-51b1-41b8-bb3e-c16f43d60e7a")
 		)
 		(pad "14" thru_hole oval
@@ -861,6 +898,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/GPIO5")
+			(pinfunction "SCL/D1_14")
+			(pintype "bidirectional")
 			(uuid "017b2149-20e6-4f93-8bfe-ce9b6904889c")
 		)
 		(pad "15" thru_hole oval
@@ -870,6 +909,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-RX-Pad15)")
+			(pinfunction "RX_15")
+			(pintype "input+no_connect")
 			(uuid "bddf8cb1-5a62-415b-809f-9f2d3fc35b5b")
 		)
 		(pad "16" thru_hole oval
@@ -879,6 +920,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-TX-Pad16)")
+			(pinfunction "TX_16")
+			(pintype "output+no_connect")
 			(uuid "166e2ea0-78b2-4c95-9d05-3b451e4977c1")
 		)
 		(zone
@@ -1803,7 +1846,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "D*SMA*")
 		(path "/7d3aca8c-a3d4-4988-8a1c-aee78ccf4711")
+		(sheetname "/")
+		(sheetfile "solar1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1993,6 +2045,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1388888889)
 			(net "Net-(D3-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "90fa3cd3-6125-4e84-af5a-d50fef1ad544")
 		)
 		(pad "2" smd roundrect
@@ -2001,6 +2055,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1388888889)
 			(net "/blue")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "41a870bf-9b2b-489c-972f-76ad376cc2f4")
 		)
 		(embedded_fonts no)
@@ -2490,7 +2546,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "TO?252* TO?263* TO?220*")
 		(path "/383efdf7-9b10-459e-892f-23aaec08602c")
+		(sheetname "/")
+		(sheetfile "solar1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2639,6 +2704,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(D3-K)")
+			(pinfunction "IN_1")
+			(pintype "power_in")
 			(uuid "c69d3701-9b55-459c-aa5e-656bb56c9fb8")
 		)
 		(pad "2" thru_hole oval
@@ -2648,6 +2715,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pinfunction "GND_2")
+			(pintype "power_in")
 			(uuid "177ccc6b-828c-48a5-8cfa-242ab136a732")
 		)
 		(pad "3" thru_hole oval
@@ -2657,6 +2726,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(D6-A)")
+			(pinfunction "OUT_3")
+			(pintype "power_out")
 			(uuid "0de58968-edef-4bf9-bdf9-fb453a2f8818")
 		)
 		(embedded_fonts no)
@@ -3796,7 +3867,7 @@
 			(remove_unused_layers no)
 			(net "unconnected-(J3-Pin_7-Pad7)")
 			(pinfunction "Pin_7_7")
-			(pintype "passive")
+			(pintype "passive+no_connect")
 			(uuid "1aa35add-33bf-46da-85fd-22db8583d947")
 		)
 		(pad "8" thru_hole circle
@@ -3807,7 +3878,7 @@
 			(remove_unused_layers no)
 			(net "unconnected-(J3-Pin_8-Pad8)")
 			(pinfunction "Pin_8_8")
-			(pintype "passive")
+			(pintype "passive+no_connect")
 			(uuid "72484440-d122-417f-b043-05dfacf0c165")
 		)
 		(pad "9" thru_hole circle
@@ -3818,7 +3889,7 @@
 			(remove_unused_layers no)
 			(net "unconnected-(J3-Pin_9-Pad9)")
 			(pinfunction "Pin_9_9")
-			(pintype "passive")
+			(pintype "passive+no_connect")
 			(uuid "64ee463f-38a0-4b6e-9ec9-e109a62fd75e")
 		)
 		(pad "10" thru_hole circle
@@ -4666,7 +4737,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U2-R1OUT-Pad12)")
 			(pinfunction "R1OUT_12")
-			(pintype "output")
+			(pintype "output+no_connect")
 			(uuid "c26b0ef1-7de8-4fd2-82af-379f73c0afd8")
 		)
 		(pad "13" smd roundrect
@@ -4676,7 +4747,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U2-R1IN-Pad13)")
 			(pinfunction "R1IN_13")
-			(pintype "input")
+			(pintype "input+no_connect")
 			(uuid "71fae8db-dada-4b02-b81f-1ebb1c5f45a7")
 		)
 		(pad "14" smd roundrect
@@ -4686,7 +4757,7 @@
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U2-T1OUT-Pad14)")
 			(pinfunction "T1OUT_14")
-			(pintype "output")
+			(pintype "output+no_connect")
 			(uuid "48ba1367-be60-4fe8-ad14-77d005ad31b4")
 		)
 		(pad "15" smd roundrect
@@ -5506,7 +5577,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "D*SMA*")
 		(path "/c9f91bfe-3631-4d52-a5e9-78ba3af0f6ea")
+		(sheetname "/")
+		(sheetfile "solar1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5696,6 +5776,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1388888889)
 			(net "Net-(D3-K)")
+			(pinfunction "A1_1")
+			(pintype "passive")
 			(uuid "013373d1-265b-4c10-b71b-f818f7d9164e")
 		)
 		(pad "2" smd roundrect
@@ -5704,6 +5786,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1388888889)
 			(net "GND")
+			(pinfunction "A2_2")
+			(pintype "passive")
 			(uuid "293c6198-e421-4c05-a6a3-b817483e2d64")
 		)
 		(embedded_fonts no)
@@ -6220,7 +6304,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "D*SMA*")
 		(path "/4879d78d-b73e-4a6d-843c-056c1caca1fc")
+		(sheetname "/")
+		(sheetfile "solar1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6410,6 +6503,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1388888889)
 			(net "+5V")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "25dd58e9-5088-4d02-a24f-5e0df4104d41")
 		)
 		(pad "2" smd roundrect
@@ -6418,6 +6513,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1388888889)
 			(net "Net-(D6-A)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "692385e7-0e79-41c6-bab8-85b8b801a601")
 		)
 		(embedded_fonts no)
