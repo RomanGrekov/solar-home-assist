@@ -17,8 +17,11 @@ Anenji inverter ──RS232 (RJ45)──► MAX3232 ──UART──► WEMOS D1
   over serial on GPIO12/GPIO13 (D6/D7), so the module's USB serial on GPIO1/3 stays free for flashing and logs. It reads
   values such as PV input, battery voltage and charge, grid and load power, and
   operating mode. It sends them to Home Assistant through the native API.
-- A **RECOM R-78E5.0-0.5** switching regulator turns the inverter's 12 V supply (RJ45) into 5 V for the D1 mini's
-  5V pin, through an SS14 diode so USB and inverter power can be connected at the same time. The D1 mini's own
+- An **L7805** linear regulator (TO-220, any 7805 such as L7805CV, LM7805 or MC7805 fits) turns the inverter's 12 V
+  supply (RJ45) into 5 V for the D1 mini's 5V pin, through an SS14 diode so USB and inverter power can be connected
+  at the same time. It dissipates about 0.6 W at the D1 mini's typical ~80 mA and runs warm but needs no heatsink.
+  Pin-compatible switching modules (RECOM R-78E5.0-0.5, MORNSUN K7805-500R3, Traco TSR 0.5-2450) fit the same
+  holes if you want lower heat. The D1 mini's own
   regulator supplies 3.3 V to the MAX3232. An SS14 Schottky diode protects the input against reverse polarity,
   and an SMAJ15A TVS diode absorbs voltage spikes.
 
