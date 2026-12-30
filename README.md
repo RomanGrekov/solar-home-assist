@@ -16,7 +16,10 @@ Anenji inverter ──RS232 (RJ45)──► MAX3232 ──UART──► ESP-12F 
 - An **ESP-12F (ESP8266)** running ESPHome polls the inverter over serial. It reads
   values such as PV input, battery voltage and charge, grid and load power, and
   operating mode. It sends them to Home Assistant through the native API.
-- A **RECOM R-78E3.3-0.5** switching regulator turns the inverter's 12 V supply (RJ45) into 3.3 V. An SS14 Schottky diode protects the input against reverse polarity, and an SMAJ15A TVS diode absorbs voltage spikes.
+- An **L7805** (TO-220) turns the inverter's 12 V supply (RJ45) into 5 V, and an **AMS1117-3.3** (SOT-223)
+  turns that into 3.3 V for the ESP-12F and MAX3232. Both are standard, easy-to-buy linear regulators. At the
+  ESP's typical ~80 mA the L7805 dissipates about 0.5 W and the AMS1117 about 0.15 W, so both run warm but
+  need no heatsink. An SS14 Schottky diode protects the input against reverse polarity, and an SMAJ15A TVS diode absorbs voltage spikes.
 
 ## Repository layout
 

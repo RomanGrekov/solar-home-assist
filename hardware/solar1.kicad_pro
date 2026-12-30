@@ -571,6 +571,10 @@
       {
         "netclass": "Power",
         "pattern": "Net-(D3-K)"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/5V"
       }
     ]
   },
